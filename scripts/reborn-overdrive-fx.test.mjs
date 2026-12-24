@@ -57,6 +57,7 @@ test('public entry is unified; recovery and audio/haptic settings are first clas
   assert.ok(ui.includes(name),name);
  }
  assert.ok(ui.includes("bgmEnabled:enabled"));
- assert.ok(ui.includes('engine.configure({...audioSettings,bgmEnabled:true})'));
+ assert.match(ui,/if\(learningShown&&!arcadeGesture\)return/);
+ assert.match(ui,/learningShown\?\{\.\.\.audioSettings,sfxEnabled:false,bgmEnabled:false\}/);
  assert.match(spec,/高密度演出 — OVERDRIVE FX/);
 });

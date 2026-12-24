@@ -1,10 +1,9 @@
 import React from 'react';
-import QuestEnemy3D from './QuestEnemy3D.tsx';
+import MonsterArt from '../MonsterArt.tsx';
 import BattleEnergyFX from './BattleEnergyFX.tsx';
 import './battleEnergy.css';
 import type {EnemyId} from '../enemyCampaign.ts';
-import type {AvatarPose} from './PlayerAvatar.tsx';
-import QuestHero3D from './QuestHero3D.tsx';
+import PlayerAvatar,{type AvatarPose} from './PlayerAvatar.tsx';
 import type {AvatarAppearance} from './avatarCollection.ts';
 
 export type BattleEvent={seq:number;kind:'idle'|'hit'|'hurt';damage:number};
@@ -18,23 +17,21 @@ export type BattleStageProps={
  boss:boolean;
  event:BattleEvent;
  appearance?:AvatarAppearance;
- allow3d?:boolean;
- variantSeed?:number;
 };
 /** The two characters and their *session-only* HP are always visible during QUEST RUN. */
 export default function BattleStage({
- enemyId,enemyName,enemyHp,enemyMaxHp,playerHp,combo,boss,event,appearance,allow3d=false,variantSeed=0
+ enemyId,enemyName,enemyHp,enemyMaxHp,playerHp,combo,boss,event,appearance
 }:BattleStageProps){
  const enemyDown=enemyHp===0;
  const pose:AvatarPose=event.kind==='hit'?(enemyDown?'victory':'attack'):event.kind==='hurt'?'hurt':'idle';
  const enemyPercent=Math.max(0,Math.min(100,enemyMaxHp>0?enemyHp/enemyMaxHp*100:0));
  const playerPercent=Math.max(0,Math.min(100,playerHp));
- return <section className={'cs-stage'+(boss?' cs-boss':'')+(allow3d?' cs-stage-3d-capable':'')} aria-label="QUEST RUNのラン内戦闘">
-  <div className="cs-topline"><span>{boss?'BOSS ENCOUNTER':'ENEMY ENCOUNTER'}</span><strong>{combo>=3?combo+' COMBO · POWER UP':'READY TO ATTACK'}</strong>{allow3d&&<span className="cs-3d-mode-label">3D ARENA</span>}</div>
+ return <section className={'cs-stage'+(boss?' cs-boss':'')} aria-label="QUEST RUNのラン内戦闘">
+  <div className="cs-topline"><span>{boss?'BOSS ENCOUNTER':'ENEMY ENCOUNTER'}</span><strong>{combo>=3?combo+' COMBO · POWER UP':'READY TO ATTACK'}</strong></div>
   <div className="cs-arena">
    <BattleEnergyFX event={event} combo={combo} enemyDown={enemyDown} boss={boss}/>
    <div className="cs-combatant cs-player">
-    <div className="cs-actor"><QuestHero3D enabled={allow3d} pose={pose} event={event} appearance={appearance}/></div>
+    <div className="cs-actor"><PlayerAvatar pose={pose} pulse={event.seq} appearance={appearance}/></div>
     <strong>PLAYER</strong>
     
     <div className="cs-hp-label"><span>ランHP</span><b>{playerHp}/100</b></div>
@@ -42,7 +39,7 @@ export default function BattleStage({
    </div>
    <div className="cs-middle" aria-hidden="true"><span>VS</span>{event.seq>0&&event.kind!=='idle'&&<div key={event.seq} className={'cs-action cs-action-'+event.kind}><b>{event.kind==='hit'?'−'+event.damage: 'HURT'}</b><i/></div>}</div>
    <div className="cs-combatant cs-enemy">
-    <div className={'cs-actor cs-enemy-actor'+(event.kind==='hit'?' cs-enemy-hit':'')}><QuestEnemy3D enabled={allow3d} id={enemyId} boss={boss} variantSeed={variantSeed} hp={enemyHp} maxHp={enemyMaxHp} event={event}/></div>
+    <div className={'cs-actor cs-enemy-actor'+(event.kind==='hit'?' cs-enemy-hit':'')}><MonsterArt id={enemyId} small hpRatio={enemyPercent/100} hit={event.kind==='hit'} defeated={enemyDown}/></div>
     <strong>{enemyName}</strong>
     
     <div className="cs-hp-label"><span>{boss?'BOSS HP':'敵HP'}</span><b>{enemyHp}/{enemyMaxHp}</b></div>

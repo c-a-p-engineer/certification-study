@@ -9,17 +9,16 @@ test('rebuilt default homepage server-renders with the first learning action vis
  try{
   const {default:RebornApp}=await server.ssrLoadModule('/src/reborn/RebornApp.tsx');
   const html=renderToStaticMarkup(React.createElement(RebornApp));
-  for(const text of ['OVERDRIVE','今日のクエスト','学習を始める','苦手を攻略する','ランダム演習','65問の模擬試験','ホーム','成長','設定']){
+  for(const text of ['AWS SAA 学習','今日の5問を始める','苦手を復習する','ランダム演習','65問の模擬試験','ホーム','成長','設定']){
    assert.ok(html.includes(text),text);
   }
   assert.ok(html.includes('aria-label="メインナビ"'));
-  assert.ok(html.includes('攻略を始める'));
   assert.ok(html.includes('DAILY CODE'));
   assert.ok(html.includes('BLITZ'));
-  assert.match(html,/<details class="sa-academy"/);
-  assert.ok(html.indexOf('QUEST RUN')<html.indexOf('BLITZ'),'quest must precede side modes');
-  assert.ok(html.indexOf('BLITZ')<html.indexOf('ACADEMY — 資格学習'),'academy follows arcade');
-
+  assert.match(html,/<details class="rb-study-details rb-optional-modes"/);
+  assert.ok(html.indexOf('今日の5問を始める')<html.indexOf('苦手を復習する'));
+  assert.ok(html.indexOf('65問の模擬試験')<html.indexOf('QUEST RUN'));
+  assert.doesNotMatch(html,/canvas|3D準備中|MY AVATAR/);
   assert.ok(html.includes('role="alert"'),'corrupt/unknown storage must fail closed during SSR');
   assert.ok(!html.includes('WHY IT WORKS'),'answer must never be leaked into home HTML');
  }finally{await server.close()}

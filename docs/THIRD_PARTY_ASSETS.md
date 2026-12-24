@@ -1,5 +1,7 @@
 # Third-party visual assets
 
+> Historical record: the current SAA study app no longer ships, fetches, or renders these 3D models. Download instructions below describe earlier revisions only.
+
 ## KayKit — Character Pack: Adventurers 1.0 (Mage)
 
 - **Creator:** Kay Lousberg / KayKit Game Assets

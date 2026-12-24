@@ -45,5 +45,5 @@ export function useProgressConflict<T>(progress:T,initialRestoreBlocked=false){
    setSnapshotMessage('このタブの状態を退避しました。通常の学習バックアップとして直接インポートできない確認用JSONです。');
   }catch{setSnapshotMessage('退避ファイルを保存できませんでした。ブラウザの保存権限と空き容量を確認してください。')}
  };
- return {issue,readonlyRef:paused,saveEmergency,snapshotMessage};
+ return {issue,readonlyRef:paused,saveEmergency,snapshotMessage,whenSaved:()=>queue.current};
 }

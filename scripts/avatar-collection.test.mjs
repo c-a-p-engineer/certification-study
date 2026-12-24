@@ -81,13 +81,12 @@ test('SSR renders visibly different avatar colors and equipped item assets',asyn
   assert.match(shop,/あと.*種類の正解で獲得/);
   assert.match(shop,/装備中/);
   const home=renderToStaticMarkup(React.createElement(RebornApp));
-  assert.match(home,/MY AVATAR/);
-  assert.match(home,/ac-home-portrait/);
-  assert.ok(home.indexOf('ac-home-portrait')<home.indexOf('攻略を始める'));
+  assert.doesNotMatch(home,/MY AVATAR|ac-home-portrait/);
+  assert.ok(home.indexOf('今日の5問を始める')<home.indexOf('QUEST RUN'));
   const src=readFileSync('src/reborn/RebornApp.tsx','utf8');
   assert.doesNotMatch(home,/マイキャラ・装備アイテム/);
   assert.ok(src.includes('if(!canWrite)'));
-  assert.ok(src.includes('appearance={avatarAppearance} allow3d={!actualReduced} onExit={quit}'));
+  assert.ok(src.includes('appearance={avatarAppearance} onExit={quit}'));
  }finally{await vite.close()}
 });
 test('quest, blitz and daily character views consume the same appearance',()=>{
@@ -96,6 +95,6 @@ test('quest, blitz and daily character views consume the same appearance',()=>{
  const daily=readFileSync('src/reborn/DailyCode.tsx','utf8');
  assert.ok(battle.includes('appearance={appearance}'));
  assert.ok(solo.includes('<BattleStage appearance={appearance}'));
- assert.ok(solo.includes('<QuestHero3D enabled={allow3d} appearance={appearance}'));
- assert.ok(daily.includes('<QuestHero3D enabled={allow3d} appearance={appearance}'));
+ assert.ok(solo.includes('<PlayerAvatar appearance={appearance}'));
+ assert.ok(daily.includes('<PlayerAvatar appearance={appearance}'));
 });

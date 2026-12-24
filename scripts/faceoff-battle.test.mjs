@@ -7,24 +7,6 @@ import {renderToStaticMarkup} from 'react-dom/server';
 
 const read=path=>readFileSync(path,'utf8');
 
-function viewDirection(source){
- const camera=/camera\.position\.set\((-?[\d.]+),([\d.]+),([\d.]+)\)/.exec(source);
- const actor=/root\.rotation\.y=(-?[\d.]+)\+Math\.sin/.exec(source);
- assert.ok(camera,'requires an explicit 3/4 camera');
- assert.ok(actor,'requires an explicit inward-facing yaw');
- const cameraX=Number(camera[1]),cameraZ=Number(camera[3]),yaw=Number(actor[1]);
- return {cameraX,cameraZ,yaw,screenFacing:Math.sin(yaw-Math.atan2(cameraX,cameraZ))};
-}
-test('hero faces screen-right and enemy faces screen-left in camera projection',()=>{
- const hero=viewDirection(read('src/reborn/questHero3DScene.ts'));
- const enemy=viewDirection(read('src/reborn/questEnemy3DScene.ts'));
- assert.ok(hero.cameraX<0,'hero camera stands on left side');
- assert.ok(enemy.cameraX>0,'enemy camera stands on right side');
- assert.ok(hero.screenFacing>.55,JSON.stringify(hero));
- assert.ok(enemy.screenFacing<-.55,JSON.stringify(enemy));
- assert.ok(hero.yaw>0);
- assert.ok(enemy.yaw<0);
-});
 test('battle effects are derived from accepted events only, and never award progress',()=>{
  const source=read('src/reborn/BattleEnergyFX.tsx');
  const stage=read('src/reborn/BattleStage.tsx');
@@ -68,11 +50,11 @@ test('SSR: neutral idle has zero attack effects, true hit and hurt travel in opp
   const defeatedIdle=renderToStaticMarkup(React.createElement(FX,{event:{seq:10,kind:'idle',damage:0},combo:5,enemyDown:true,boss:true}));
   assert.doesNotMatch(defeatedIdle,/bfx-strike/,'no phantom hits after monster defeat');
   const {default:BattleStage}=await vite.ssrLoadModule('/src/reborn/BattleStage.tsx');
-  const stage=renderToStaticMarkup(React.createElement(BattleStage,{enemyId:'armor',enemyName:'CACHE ARMOR',enemyHp:72,enemyMaxHp:95,playerHp:100,combo:3,boss:false,event:{seq:2,kind:'hit',damage:23},allow3d:true,threeD:true,onToggle3d:()=>{}}));
+  const stage=renderToStaticMarkup(React.createElement(BattleStage,{enemyId:'armor',enemyName:'CACHE ARMOR',enemyHp:72,enemyMaxHp:95,playerHp:100,combo:3,boss:false,event:{seq:2,kind:'hit',damage:23}}));
   assert.match(stage,/data-battle-event="hit"/);
   assert.match(stage,/72\/95/);
   assert.match(stage,/100\/100/);
-  assert.match(stage,/3D ARENA/);
+  assert.doesNotMatch(stage,/3D ARENA|canvas/);
   assert.match(stage,/bfx-strike-hit/);
  }finally{await vite.close()}
 });

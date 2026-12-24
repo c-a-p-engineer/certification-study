@@ -46,16 +46,15 @@ test('SSR renders ambient reactor with real progress and input pulse for all gam
   assert.match(idle,/EXAM FOCUS/);
  }finally{await vite.close()}
 });
-test('reactor stays in study/blitz/daily while QUEST RUN uses a combat stage',()=>{
- assert.match(study,/<LiveReactor mode=\{activeExam\?'exam':'study'\}/);
+test('reactor is optional arcade-only; ordinary study and exam contain no decorative reactor',()=>{
+ assert.doesNotMatch(study,/<LiveReactor|setLiveReaction/);
  assert.match(solo,/<LiveReactor mode=\{isBlitz\?'blitz':'quest'\}/);
  assert.match(solo,/<BattleStage appearance=\{appearance\} enemyId=\{foe.id\}/,'QUEST RUN now prioritizes visible combatants over decorative reactor');
  assert.match(code,/<LiveReactor mode="code" charge=\{matched.length\} pulse=\{impact\}/);
  assert.match(code,/setFxReaction\('wrong'\)/);
  assert.match(code,/setFxReaction\('correct'\)/);
  assert.match(code,/setFxReaction\('select'\)/);
- assert.match(study,/setLiveReaction\(activeExam\?'select':correct\?'correct':'wrong'\)/);
- assert.match(study,/reaction=\{activeExam\?'idle':liveReaction\}/,'exam should not disclose correctness');
+ assert.match(study,/phase==='answer'&&!activeExam/,'exam should not disclose correctness');
 });
 test('OFF, HIGH, OS and app reduced-motion settings stop or thin effects',()=>{
  assert.match(css,/\.reborn\.rb-fx-off \.lrv-reactor\{display:none\}/);

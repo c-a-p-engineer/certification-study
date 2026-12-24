@@ -25,8 +25,8 @@ test('static index embeds complete crawler-visible OGP and large X card without 
   'name="twitter:image:alt"',
   'rel="manifest" href="/certification-study/manifest.webmanifest"'
  ])assert.ok(html.includes(tag),tag);
- assert.match(html,/非公式学習ゲーム/);
- assert.match(html,/QUEST RUN・BLITZ・DAILY CODE/);
+ assert.match(html,/非公式学習アプリ/);
+ assert.match(html,/分野別演習と65問の模擬試験/);
  assert.doesNotMatch(html,/src="\/ogp|content="\/ogp\.png"/);
  const og=html.match(/property="og:description" content="([^"]+)"/);
  const tw=html.match(/name="twitter:description" content="([^"]+)"/);

@@ -15,7 +15,7 @@ test('single public entry uses the new REBORN OVERDRIVE and legacy UI is not loa
  assert.match(entry,/import '\.\/reborn\/index\.tsx'/);
  assert.doesNotMatch(entry,/legacy|main\.tsx/);
  assert.doesNotMatch(ui,/legacyUrl|旧版/);
- for(const label of ['今日のクエスト','学習を始める','苦手を攻略する','ランダム演習','成長の記録','バックアップ']){
+ for(const label of ['今日の5問を始める','続きから','苦手を復習する','ランダム演習','成長の記録','バックアップ']){
   assert.ok(ui.includes(label),label);
  }
  assert.ok(css.includes('@media(max-width:500px)'));
@@ -65,7 +65,7 @@ test('new app does not introduce alternate persistence, preserves recoverability
  assert.ok(ui.includes('validProgress'));
  assert.ok(ui.includes("mode:activeExam?'exam':'daily'"));
  assert.ok(ui.includes('readonlyRef.current'));
- assert.ok(spec.includes('新しい標準画面 — REBORN'));
+ assert.ok(spec.includes('現行の学習優先画面'));
  for(const forbidden of ['localStorage.clear(','localStorage.removeItem(PROGRESS_SAVE_KEY)','xp:p.xp+','document.cookie']){
   assert.ok(!ui.includes(forbidden),forbidden);
  }

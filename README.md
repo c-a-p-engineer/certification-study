@@ -1,10 +1,10 @@
-# CERTIFICATION//OVERDRIVE
+# AWS SAA 学習
 
-An original AWS SAA solo quiz game: choose routes and skills in QUEST RUN, race the clock in BLITZ, and solve a daily AWS service-matching puzzle. ACADEMY keeps five-question study, reviews, and mock exams. The public entry is now the single REBORN OVERDRIVE interface.
+AWS Certified Solutions Architect – Associate（SAA-C03）の非公式の学習アプリです。5問から始められ、間違えた問題、分野別演習、65問の模擬試験に進めます。通常演習は同じブラウザで再開できます。
 
-**Product behavior and acceptance criteria:** [Specification](docs/SPECIFICATION.md). **Contribution/change rules:** [AGENTS.md](AGENTS.md). The **new default home** centers the three solo arcade experiences (QUEST RUN, BLITZ, DAILY CODE), with standard training and 65-question mock exams in the expandable ACADEMY section. The new experience emphasizes immediate answer feedback with optional light, music, synth effects, haptics, and a built-in export/import recovery panel. Historical data remains stored locally; unfinished legacy exam/mission sessions are preserved in storage but not yet resumable in the new interface.
+[公開ページを開く](https://c-a-p-engineer.github.io/certification-study/) · [現在の仕様](docs/SPECIFICATION.md) · [変更ルール](AGENTS.md)
 
-**Character art / animation technology research (2026-11-22):** [Character Visual Upgrade RFC](docs/CHARACTER_VISUAL_UPGRADE_RFC.md). The full renderer migration remains a proposal; a **KayKit Mage + 3 distinct KayKit Skeleton enemy models 3D QUEST RUN prototype** is now included behind an in-battle 3D/2D toggle with SVG fallback. The HOME MY AVATAR portrait also defaults to the same licensed 3D Mage, with its own saved 3D/2D switch; equipped hair, clothing and weapon are still previewed accurately in 2D because the 3D prototype has no equipment skins yet. The battle stage stays mounted across question/review transitions to prevent old SVG flashing during 3D reload. It compares layered character artwork, Motion, PixiJS, Rive, Phaser and 3D, official agent skills, licenses and a 32-item gameplay backlog. [3D asset provenance and CC0 license](docs/THIRD_PARTY_ASSETS.md).
+学習記録・既存データの互換性を保ち、3Dキャラクターを廃止しました。任意のアーケードは「ほかの遊び方」にあります。以前のキャラクター素材の記録は [出典資料](docs/THIRD_PARTY_ASSETS.md) を参照してください。
 
 ## Play online
 
