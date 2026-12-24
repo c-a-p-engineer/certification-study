@@ -14,7 +14,7 @@ export default function BossArmorBreak({domain,remaining,target,correct}:{
  const phase=bossArmorPhase(remaining,target);
  const theme=({'セキュリティ':'security','耐障害性':'resilience','パフォーマンス':'performance','コスト最適化':'cost'} as const)[domain];
  return <div className={'od4-armor-break od4-armor-'+theme+' od4-armor-'+phase} aria-hidden="true">
-  <div className="od4-armor-heading"><span>TACTICAL SHIELD // DISASSEMBLY</span><strong>{phase==='broken'?'CORE EXPOSED':phase==='exposed'?'CRITICAL BREACH':phase==='strained'?'ARMOR COMPROMISED':'ARMOR ONLINE'}</strong></div>
+  <div className="od4-armor-heading"><span>TACTICAL SHIELD // DISASSEMBLY</span><strong>{phase==='broken'?'CORE EXPOSED':phase==='exposed'?'装甲が外れかけています':phase==='strained'?'ARMOR COMPROMISED':'ARMOR ONLINE'}</strong></div>
   <svg viewBox="0 0 720 205" className="od4-armor-svg" focusable="false">
    <g className="od4-armor-grid">
     <path d="M28 164L360 203L692 164 M64 142L360 174L656 142 M96 122L360 147L624 122 M360 28V205 M222 66L176 205 M498 66L544 205" fill="none"/>

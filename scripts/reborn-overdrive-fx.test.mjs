@@ -38,26 +38,18 @@ test('particles are capped and deterministic; animations are finite and reduced-
  assert.match(css,/\.reborn\.is-reduced \.rb-fx-stage/);
  assert.match(css,/\.rb-fx-off \.rb-fx-stage/);
 });
-test('actual graded event is the only source of celebration and no independent reward writer',()=>{
- assert.ok(ui.includes('setProgress(p=>applyStudyAttempt(p,event).progress)'));
+test('ordinary study uses canonical learning-only grading without game effects',()=>{
+ assert.match(ui,/setProgress\(p=>applyStudyAttempt\(p,event,'study'\)\.progress\)/);
  assert.ok(ui.includes('if(!preview.reward.credited)'));
- assert.ok(ui.includes('answerCelebration({correct,combo:nextCombo,damage:preview.reward.campaign?.damage??0,defeated:Boolean(preview.reward.campaign?.defeated),rewardedXp:preview.reward.totalXp})'));
- assert.ok(ui.includes("if(activeExam){sound('select');signal('select');advance();return}"));
- assert.ok(ui.includes('triggerHaptic(event,haptics,actualReduced,activeExam)'));
- assert.ok(ui.includes('testHapticDevice(haptics,actualReduced'));
- assert.deepEqual(hapticPattern('boss-win','off'),[]);
- assert.ok(hapticPattern('boss-win','overdrive').length>=5);
- assert.doesNotMatch(ui,/localStorage\.clear\(/);
+ assert.ok(ui.includes("if(activeExam){advance();return}"));
+ assert.doesNotMatch(ui,/answerCelebration|triggerHaptic|testHapticDevice|rb-fx-stage|localStorage\.clear\(/);
 });
-test('public entry is unified; recovery and audio/haptic settings are first class',()=>{
+test('public entry stays unified with recovery but without arcade settings',()=>{
  assert.match(entry,/import '\.\/reborn\/index\.tsx'/);
  assert.doesNotMatch(entry,/main\.tsx|legacy/);
- assert.doesNotMatch(ui,/\?legacy=1|旧版を開く|旧版で/);
- for(const name of ['parseBackup','restoreBackup','backupPreview','recoverInterruptedRestore','confirmImport','saveEmergency','BGM','効果音','振動強度','画面エフェクト']){
+ assert.doesNotMatch(ui,/\?legacy=1|旧版を開く|旧版で|BGM|効果音|振動強度|画面エフェクト/);
+ for(const name of ['parseBackup','restoreBackup','backupPreview','recoverInterruptedRestore','confirmImport','saveEmergency']){
   assert.ok(ui.includes(name),name);
  }
- assert.ok(ui.includes("bgmEnabled:enabled"));
- assert.match(ui,/if\(learningShown&&!arcadeGesture\)return/);
- assert.match(ui,/learningShown\?\{\.\.\.audioSettings,sfxEnabled:false,bgmEnabled:false\}/);
- assert.match(spec,/高密度演出 — OVERDRIVE FX/);
+ assert.match(spec,/現行の学習優先画面/);
 });

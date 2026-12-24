@@ -45,3 +45,21 @@ test('the source and build no longer use Three.js, model files, loaders or vendo
  const files=readdirSync('src',{recursive:true}).filter(p=>/\.(?:ts|tsx)$/.test(p));
  for(const f of files)assert.doesNotMatch(readFileSync('src/'+f,'utf8'),/WebGLRenderer|GLTFLoader|from ['"]three|\.glb\b/,f);
 });
+
+test('learning-only attempts preserve historical RPG fields without awarding anything',async()=>{
+ const {applyStudyAttempt}=await import('../src/studyAttempt.ts');
+ const legacy={xp:950,best:12,enemyCampaign:{marker:'past campaign'},retrievalRewards:{marker:'past reward'},dailyContracts:{marker:'past contract'},equippedRelic:'past relic'};
+ const base={answered:0,correct:0,mistakes:[],domains:{},reviews:{},...legacy};
+ const event={attemptId:'focused-run-1',questionId:'saa-001',domain:'セキュリティ',correct:true,combo:50,boss:true,mode:'daily',at:1767033000000};
+ const a=applyStudyAttempt(base,event,'study');
+ assert.ok(a.reward.credited);
+ assert.equal(a.reward.totalXp,0);
+ assert.equal(a.reward.campaign,null);
+ for(const [key,value] of Object.entries(legacy))assert.deepEqual(a.progress[key],value,key);
+ assert.equal(a.progress.answered,1);
+ assert.equal(a.progress.correct,1);
+ assert.equal(a.progress.answerHistory.length,1);
+ assert.ok(a.progress.reviews['saa-001']);
+ assert.equal(applyStudyAttempt(a.progress,event,'study').reward.credited,false);
+ assert.equal(applyStudyAttempt(a.progress,{...event,attemptId:'focused-exam-1',mode:'exam'},'study').progress.answered,1);
+});

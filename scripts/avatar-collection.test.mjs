@@ -82,11 +82,12 @@ test('SSR renders visibly different avatar colors and equipped item assets',asyn
   assert.match(shop,/装備中/);
   const home=renderToStaticMarkup(React.createElement(RebornApp));
   assert.doesNotMatch(home,/MY AVATAR|ac-home-portrait/);
-  assert.ok(home.indexOf('今日の5問を始める')<home.indexOf('QUEST RUN'));
+  assert.match(home,/今日の5問を始める/);
+  assert.doesNotMatch(home,/QUEST RUN|BLITZ|DAILY CODE/);
   const src=readFileSync('src/reborn/RebornApp.tsx','utf8');
   assert.doesNotMatch(home,/マイキャラ・装備アイテム/);
   assert.ok(src.includes('if(!canWrite)'));
-  assert.ok(src.includes('appearance={avatarAppearance} onExit={quit}'));
+  assert.doesNotMatch(src,/avatarAppearance|SoloArcade|DailyCode/);
  }finally{await vite.close()}
 });
 test('quest, blitz and daily character views consume the same appearance',()=>{

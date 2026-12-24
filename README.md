@@ -4,21 +4,13 @@ AWS Certified Solutions Architect – Associate（SAA-C03）の非公式の学�
 
 [公開ページを開く](https://c-a-p-engineer.github.io/certification-study/) · [現在の仕様](docs/SPECIFICATION.md) · [変更ルール](AGENTS.md)
 
-学習記録・既存データの互換性を保ち、3Dキャラクターを廃止しました。任意のアーケードは「ほかの遊び方」にあります。以前のキャラクター素材の記録は [出典資料](docs/THIRD_PARTY_ASSETS.md) を参照してください。
+ダークモードが標準です。右上のボタンでライトモードにも切り替えられます。RPG・ボス・アーケードは公開アプリから削除しました。通常の学習記録と既存バックアップは引き続き使えます。
 
-## Play online
+**AWS公式情報:** [SAA-C03試験ページ（日本語）](https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/) · [公式試験ガイド（日本語）](https://docs.aws.amazon.com/ja_jp/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)。
 
-**[▶ Play CERTIFICATION // OVERDRIVE on GitHub Pages](https://c-a-p-engineer.github.io/certification-study/)**
+## 過去の開発記録
 
-**AWS公式情報:** [SAA-C03試験ページ（日本語）](https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/) · [公式試験ガイド（日本語）](https://docs.aws.amazon.com/ja_jp/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)。本番は65問・130分・合格720点（換算スコア）。AWSは必要正解数を公表していません。アプリ内ではこれらの詳細を任意に展開できます。
-
-> Deployment status: GitHub Actions must complete successfully before the game is available.
-
-## Features
-- Neon arcade quiz interface with combo, XP, rank and particle effects
-- 348 original AWS SAA practice questions, including 48 longer scenario items, with explanations and official reference links
-- Local progress persistence, weak-topic review, evidence-informed spaced retrieval (RECALL RAID), optional active recall before options, reduced-motion support
-- Extensible certification content format
+以下は旧版を含む開発履歴です。現在の機能は冒頭と「現在の仕様」を参照してください。
 
 ## Current scope
 

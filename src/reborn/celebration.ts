@@ -23,7 +23,7 @@ export function answerCelebration(input:CelebrationInput):Celebration{
  if(!input.correct)return {kind:'wrong',title:'惜しい！',subtitle:'解説で次につなげよう',sound:'wrong',haptic:'wrong',intensity:1,particles:6};
  if(input.defeated)return {kind:'boss-win',title:'MONSTER DOWN!',subtitle:'撃破成功',sound:'boss-win',haptic:'boss-win',intensity:3,particles:32};
  if(input.combo>=3)return {kind:'combo',title:input.combo+' COMBO!',subtitle:'連続正解中',sound:'combo',haptic:'combo',intensity:3,particles:24};
- if(input.damage>0)return {kind:'boss-hit',title:'CRITICAL HIT!',subtitle:'正解でダメージ',sound:'boss-hit',haptic:'boss-hit',intensity:2,particles:19};
+ if(input.damage>0)return {kind:'boss-hit',title:'正解！',subtitle:'正解でダメージ',sound:'boss-hit',haptic:'boss-hit',intensity:2,particles:19};
  return {kind:'correct',title:'PERFECT ANSWER!',subtitle:input.rewardedXp>0?'XP GET!':'GOOD RECALL!',sound:'correct',haptic:'correct',intensity:2,particles:14};
 }
 export function burstGeometry(count:number,seed:number):{x:number;y:number;delay:number;rotation:number;size:number}[]{

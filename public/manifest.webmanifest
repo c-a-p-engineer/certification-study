@@ -1,13 +1,13 @@
 {
   "id": "/certification-study/",
-  "name": "CERTIFICATION // OVERDRIVE",
-  "short_name": "OVERDRIVE",
-  "description": "AWS SAAをオフラインでも勉強する学習RPG",
+  "name": "AWS SAA 学習",
+  "short_name": "SAA 学習",
+  "description": "AWS SAAの非公式学習アプリ",
   "start_url": "/certification-study/",
   "scope": "/certification-study/",
   "display": "standalone",
-  "background_color": "#080a18",
-  "theme_color": "#111b36",
+  "background_color": "#10161a",
+  "theme_color": "#10161a",
   "lang": "ja",
   "icons": [
     {

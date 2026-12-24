@@ -1,24 +1,40 @@
 /* Calm, text-first SAA study surface. Optional arcade retains its own styling. */
-:root{background:#f3f3ed;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
-.rb-study-shell{--study-bg:#f3f3ed;--study-paper:#fffefa;--study-ink:#243631;--study-muted:#50645d;--study-line:#c8d6d0;--study-action:#2f5d4f;--study-selected:#e7efe8;--study-focus:#245b84;min-width:0;background:var(--study-bg);color:var(--study-ink);min-height:100dvh}
-.rb-study-shell a{color:#245546;text-underline-offset:.18em}
+:root{
+ color-scheme:dark;
+ --study-bg:#10161a;--study-paper:#182127;--study-ink:#edf3ef;--study-muted:#bac9c1;--study-line:#536760;
+ --study-action:#78c9a9;--study-action-hover:#98ddbf;--study-action-ink:#102e25;--study-selected:#29453a;
+ --study-focus:#a1d7ff;--study-link:#99e1c4;--study-tint:#22332f;--study-hover:#20302c;--study-soft:#1e2a2e;
+ --study-correct:#214237;--study-correct-ink:#c5f0de;--study-correct-border:#60937f;
+ --study-wrong:#423229;--study-wrong-ink:#ffe1c6;--study-wrong-border:#a98266;
+ background:var(--study-bg);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif
+}
+:root[data-study-theme="light"]{
+ color-scheme:light;
+ --study-bg:#f3f3ed;--study-paper:#fffefa;--study-ink:#243631;--study-muted:#50645d;--study-line:#a3b5a9;
+ --study-action:#2f5d4f;--study-action-hover:#264d41;--study-action-ink:#fff;--study-selected:#e7efe8;
+ --study-focus:#245b84;--study-link:#245546;--study-tint:#e9efeb;--study-hover:#f2f7f2;--study-soft:#fafaf6;
+ --study-correct:#e7efe5;--study-correct-ink:#2b4938;--study-correct-border:#6d9276;
+ --study-wrong:#f4ece1;--study-wrong-ink:#533f30;--study-wrong-border:#a08268
+}
+.rb-study-shell{min-width:0;background:var(--study-bg);color:var(--study-ink);min-height:100dvh}
+.rb-study-shell a{color:var(--study-link);text-underline-offset:.18em}
 .rb-study-shell :is(button,summary,a,input):focus-visible{outline:3px solid var(--study-focus);outline-offset:3px}
-.rb-study-shell .rb-header{background:#fffefa;color:var(--study-ink);border-color:var(--study-line);box-shadow:none}
+.rb-study-shell .rb-header{background:var(--study-paper);color:var(--study-ink);border-color:var(--study-line);box-shadow:none}
 .rb-study-shell .rb-logo{color:var(--study-ink);letter-spacing:0}
 .rb-study-shell .rb-logo small,.rb-study-shell .rb-level{color:var(--study-muted)}
-.rb-study-shell .rb-mark,.rb-study-shell .rb-icon,.rb-study-shell .rb-font-controls button,.rb-study-shell .rb-reading-toolbar button{background:#e9efeb;color:var(--study-ink);border-color:var(--study-line);box-shadow:none}
+.rb-study-shell .rb-mark,.rb-study-shell .rb-icon,.rb-study-shell .rb-font-controls button,.rb-study-shell .rb-reading-toolbar button{background:var(--study-tint);color:var(--study-ink);border-color:var(--study-line);box-shadow:none}
 .rb-study-shell .rb-header-right>.rb-icon:not(.rb-hamburger),.rb-study-shell .rb-level{display:none}
-.rb-study-shell .rb-bottom-nav,.rb-study-shell .rb-menu{background:#fffefa;border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
+.rb-study-shell .rb-bottom-nav,.rb-study-shell .rb-menu{background:var(--study-paper);border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
 .rb-study-shell .rb-bottom-nav button,.rb-study-shell .rb-menu button{color:var(--study-muted);border-color:var(--study-line)}
 .rb-study-shell .rb-bottom-nav button.active{background:var(--study-selected);color:var(--study-ink)}
 .rb-study-home{max-width:765px;margin-inline:auto;gap:14px}
 .rb-study-hero{padding:clamp(15px,4vw,28px);border:1px solid var(--study-line);border-radius:14px;background:var(--study-paper)}
-.rb-study-overline{font-size:.82rem;font-weight:750;letter-spacing:.03em;color:#3c5e51;margin:0 0 4px}
+.rb-study-overline{font-size:.82rem;font-weight:750;letter-spacing:.03em;color:var(--study-muted);margin:0 0 4px}
 .rb-study-hero h1{font-size:clamp(1.65rem,4.2vw,2.45rem);line-height:1.2;margin:0 0 9px;letter-spacing:0}
 .rb-study-hero p:not(.rb-study-overline){margin:0 0 12px;color:var(--study-muted);font-size:1rem}
 .rb-study-hero>small{display:block;margin-top:7px;font-size:.84rem;color:var(--study-muted)}
-.rb-study-shell .rb-start{min-height:48px;background:var(--study-action);color:white;border-color:transparent;box-shadow:none;border-radius:10px;transform:none}
-.rb-study-shell .rb-start:hover:not(:disabled){background:#264d41;box-shadow:none;transform:none}
+.rb-study-shell .rb-start{min-height:48px;background:var(--study-action);color:var(--study-action-ink);border-color:transparent;box-shadow:none;border-radius:10px;transform:none}
+.rb-study-shell .rb-start:hover:not(:disabled){background:var(--study-action-hover);box-shadow:none;transform:none}
 .rb-study-shell .rb-start:disabled,.rb-study-shell .rb-mode:disabled{opacity:.66}
 .rb-study-shell .rb-study-main{max-width:400px;margin:0}
 .rb-study-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -26,7 +42,7 @@
 .rb-study-shell .rb-mode{min-height:68px}
 .rb-study-shell .rb-mode-icon{background:var(--study-selected);color:var(--study-action);border-radius:8px}
 .rb-study-shell .rb-mode small,.rb-study-shell .rb-summary span,.rb-study-shell .rb-summary small{color:var(--study-muted)}
-.rb-study-shell .rb-mode:hover:not(:disabled){background:#f2f7f2;transform:none;box-shadow:none}
+.rb-study-shell .rb-mode:hover:not(:disabled){background:var(--study-hover);transform:none;box-shadow:none}
 .rb-study-details>summary{cursor:pointer;min-height:66px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 13px;font-weight:750;list-style:none}
 .rb-study-details>summary::-webkit-details-marker{display:none}
 .rb-study-details[open]>summary{border-bottom:1px solid var(--study-line)}
@@ -34,7 +50,7 @@
 .rb-study-details .rb-domain-block{background:transparent;box-shadow:none;border:0;margin:0;padding:10px 13px 13px}
 .rb-study-secondary{display:flex;flex-wrap:wrap;gap:7px;padding:10px 13px}
 .rb-optional-modes>summary{min-height:48px}
-.rb-study-shell :is(.rb-domains button,.rb-secondary,.rb-option-group button,.rb-comparison button){background:#f4f8f4;color:var(--study-ink);border-color:var(--study-line);min-height:44px;box-shadow:none}
+.rb-study-shell :is(.rb-domains button,.rb-secondary,.rb-option-group button,.rb-comparison button){background:var(--study-soft);color:var(--study-ink);border-color:var(--study-line);min-height:44px;box-shadow:none}
 .rb-study-shell :is(.rb-domains button.is-active,.rb-option-group button.active){background:var(--study-selected);color:var(--study-ink);border-color:var(--study-action);box-shadow:inset 0 0 0 1px var(--study-action)}
 .rb-study-shell .rb-summary{background:var(--study-paper);border-color:var(--study-line);box-shadow:none}
 .rb-study-shell .rb-summary strong{color:var(--study-ink)}
@@ -45,25 +61,25 @@
 .rb-study-shell :is(.rb-back,.rb-answer-note,.rb-question-meta,.rb-reading-sentence,.rb-progress-head,.rb-section-heading span,.rb-section-heading p,.rb-finish p,.rb-setting-card p,.rb-intel-item p,.rb-disclaimer){color:var(--study-muted)}
 .rb-study-shell .rb-setting-label{color:var(--study-ink)!important}
 .rb-study-shell .rb-back{min-height:44px;box-shadow:none}
-.rb-study-shell .rb-track,.rb-study-shell .rb-meter{background:#dde7e0}
+.rb-study-shell .rb-track,.rb-study-shell .rb-meter{background:var(--study-selected)}
 .rb-study-shell .rb-track span,.rb-study-shell .rb-meter span{background:var(--study-action);box-shadow:none}
-.rb-study-shell :is(.rb-options button,.rb-correct-choice){background:#fffefa;color:var(--study-ink);border-color:#a3b5a9;border-radius:10px;box-shadow:none;transform:none}
+.rb-study-shell :is(.rb-options button,.rb-correct-choice){background:var(--study-paper);color:var(--study-ink);border-color:var(--study-line);border-radius:10px;box-shadow:none;transform:none}
 .rb-study-shell .rb-options button{padding:10px;min-height:48px;gap:8px}
 .rb-study-shell .rb-options button:hover:not(:disabled),.rb-study-shell .rb-options button.selected{background:var(--study-selected);border-color:var(--study-action);box-shadow:none;transform:none}
-.rb-study-shell .rb-letter,.rb-study-shell .rb-correct-choice>span{background:var(--study-selected);color:#26493f;border-color:var(--study-line);box-shadow:none}
+.rb-study-shell .rb-letter,.rb-study-shell .rb-correct-choice>span{background:var(--study-selected);color:var(--study-ink);border-color:var(--study-line);box-shadow:none}
 .rb-study-shell .rb-select-sign{color:var(--study-action)}
 .rb-study-shell .rb-verdict{border-radius:10px;padding:12px;margin:0 0 10px;box-shadow:none}
-.rb-study-shell .rb-verdict.correct{background:#e7efe5;color:#2b4938;border-color:#9fb8a4}
-.rb-study-shell .rb-verdict.wrong{background:#f4ece1;color:#533f30;border-color:#bea58b}
+.rb-study-shell .rb-verdict.correct{background:var(--study-correct);color:var(--study-correct-ink);border-color:var(--study-correct-border)}
+.rb-study-shell .rb-verdict.wrong{background:var(--study-wrong);color:var(--study-wrong-ink);border-color:var(--study-wrong-border)}
 .rb-study-shell .rb-verdict span{color:inherit}
-.rb-study-shell .rb-answer-detail,.rb-study-shell .rb-comparison div{background:#fafaf6;border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
+.rb-study-shell .rb-answer-detail,.rb-study-shell .rb-comparison div{background:var(--study-soft);border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
 .rb-study-shell .rb-answer-detail :is(h2,p),.rb-study-shell .rb-finish-review :is(summary,p),.rb-study-shell .rb-finish h1,.rb-study-shell .rb-result-score strong{color:var(--study-ink)}
 .rb-study-shell .rb-feedback .rb-submit{position:static;box-shadow:none}
-.rb-study-shell .rb-question-extra :is(.rb-terms,.rb-term-list,.rb-term-detail){background:#f3f7f2;border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
+.rb-study-shell .rb-question-extra :is(.rb-terms,.rb-term-list,.rb-term-detail){background:var(--study-soft);border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
 .rb-study-shell .rb-question-extra :is(.rb-terms-heading,.rb-terms-count,.rb-term-summary,.rb-term-text>strong,.rb-term-meaning,.rb-term-detail p>strong,.rb-term-detail .rb-term-tip){color:var(--study-ink)}
 .rb-study-shell .rb-question-extra :is(.rb-term-item,.rb-terms-count){border-color:var(--study-line);background:transparent}
 .rb-study-shell .rb-question-extra :is(.rb-terms-chevron,.rb-term-summary svg){color:var(--study-action)}
-.rb-study-shell .rb-result-score,.rb-study-shell .rb-finish-stats span,.rb-study-shell .rb-restore-preview{background:#eef3ee;border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
+.rb-study-shell .rb-result-score,.rb-study-shell .rb-finish-stats span,.rb-study-shell .rb-restore-preview{background:var(--study-soft);border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
 .rb-study-shell .rb-restore input{color:var(--study-ink)}
 @media(max-width:540px){.rb-study-modes{grid-template-columns:1fr}.rb-study-details>summary{min-height:54px}.rb-study-shell .rb-mode{min-height:58px}.rb-study-shell .rb-mode-icon{width:36px;height:36px}}
 @media(max-width:360px){.rb-study-shell .rb-logo small{display:none}.rb-study-shell .rb-main{padding-inline:9px}.rb-study-shell .rb-question{padding-inline:11px}.rb-study-shell .rb-summary{gap:0}.rb-study-shell .rb-summary>div{padding-inline:3px}.rb-study-shell .rb-summary span{font-size:10px}.rb-study-shell .rb-options button{gap:6px}}
@@ -75,8 +91,29 @@
 .rb-study-shell .rb-summary>div{background:var(--study-paper);border-color:var(--study-line);box-shadow:none}
 .rb-study-shell .rb-progress-head strong,.rb-study-shell .rb-question-meta>span{color:var(--study-ink)}
 .rb-study-shell .rb-question-meta>span:last-child{color:var(--study-muted)}
-.rb-review-prompt{margin:7px 0 10px;border:1px solid var(--study-line);border-radius:9px;background:#f3f7f2;color:var(--study-ink)}
+.rb-review-prompt{margin:7px 0 10px;border:1px solid var(--study-line);border-radius:9px;background:var(--study-soft);color:var(--study-ink)}
 .rb-review-prompt>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:7px 10px;font-size:14px;font-weight:700}
 .rb-review-prompt>summary::before{content:"›";margin-right:8px}
 .rb-review-prompt[open]>summary::before{transform:rotate(90deg)}
 .rb-review-prompt>p,.rb-review-prompt>.rb-question-extra{margin:2px 10px 10px}
+
+/* Theme switch remains reachable during an in-progress question. */
+.rb-study-shell .rb-theme-toggle{
+ display:grid;place-items:center;min-block-size:44px;min-inline-size:44px;padding:0;
+ color:var(--study-ink);background:var(--study-tint);border:1px solid var(--study-line);border-radius:10px
+}
+.rb-study-shell .rb-theme-toggle:hover,.rb-study-shell .rb-menu button:hover:not(:disabled){background:var(--study-selected)}
+.rb-study-shell .rb-bottom-nav button:hover{color:var(--study-ink)}
+.rb-study-shell .rb-verdict strong{color:inherit}
+.rb-study-shell .rb-result-score span,.rb-study-shell .rb-result-score small,.rb-study-shell .rb-finish-stats strong{color:var(--study-ink)}
+.rb-study-shell .rb-finish-symbol{background:var(--study-tint);color:var(--study-link);box-shadow:none}
+.rb-study-shell .rb-eyebrow,.rb-study-shell .rb-clock{color:var(--study-link)}
+.rb-study-shell .rb-select-sign>span{border-color:var(--study-muted)}
+.rb-study-shell .rb-options button.selected{box-shadow:inset 0 0 0 1px var(--study-action)}
+.rb-study-shell .rb-restore{border-color:var(--study-line)}
+.rb-study-shell .rb-restore input::file-selector-button{color:var(--study-ink);background:var(--study-tint);border:1px solid var(--study-line);padding:.4rem;border-radius:.4rem}
+:root[data-study-theme="light"] .reborn:not(.rb-study-shell){color-scheme:dark}
+.rb-study-shell :is(.rb-intel-item small,.rb-comparison>div p,.rb-volume span,.rb-volume strong){color:var(--study-muted)}
+.rb-study-shell .rb-switch{border-color:var(--study-line)}
+.rb-study-shell :is(.rb-switch input,.rb-volume input){accent-color:var(--study-action)}
+.rb-study-shell .rb-alert a{color:#c8efff}

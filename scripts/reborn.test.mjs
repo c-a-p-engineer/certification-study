@@ -59,8 +59,8 @@ test('new app does not introduce alternate persistence, preserves recoverability
  const ui=readFileSync('src/reborn/RebornApp.tsx','utf8');
  const spec=readFileSync('docs/SPECIFICATION.md','utf8');
  assert.ok(ui.includes('useProgressConflict(progress,initialBlocked)'));
- assert.ok(ui.includes('applyStudyAttempt(progress,event)'));
- assert.ok(ui.includes('setProgress(p=>applyStudyAttempt(p,event).progress)'));
+ assert.ok(ui.includes("applyStudyAttempt(progress,event,'study')"));
+ assert.ok(ui.includes("setProgress(p=>applyStudyAttempt(p,event,'study').progress)"));
  assert.ok(ui.includes('createBackup(localStorage)'));
  assert.ok(ui.includes('validProgress'));
  assert.ok(ui.includes("mode:activeExam?'exam':'daily'"));

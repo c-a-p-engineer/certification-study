@@ -68,7 +68,7 @@ test('OFF, HIGH, OS and app reduced-motion settings stop or thin effects',()=>{
  assert.match(css,/\.dc-tile:focus-visible/);
 });
 test('reactive visuals never alter canonical answer handlers or create timer loops',()=>{
- assert.match(study,/applyStudyAttempt\(progress,event\)/);
+ assert.match(study,/applyStudyAttempt\(progress,event,'study'\)/);
  assert.match(solo,/if\(locked.current===receipt\)return/);
  assert.match(code,/dailyMatchResult\(selected,id,matched\)/);
  assert.match(code,/recentlySolved\.current\.add\(id\)/);

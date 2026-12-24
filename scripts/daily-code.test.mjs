@@ -135,8 +135,7 @@ test('React renders mobile daily code without any extra AWS answer writer',async
   for(const label of ['DAILY CODE','サービスを結び付けろ','ランダムに遊ぶ','今日の4問（固定）','種類の問題セット'])assert.ok(markup.includes(label),label);
   const app=readFileSync('src/reborn/RebornApp.tsx','utf8');
   const daily=readFileSync('src/reborn/DailyCode.tsx','utf8');
-  assert.ok(app.includes('startDailyCode'));
-  assert.ok(app.includes("screen==='daily-code'"));
+  assert.doesNotMatch(app,/startDailyCode|DailyCode/);
   assert.ok(daily.includes('writeDailyBest'));
   assert.ok(daily.includes('randomCodePuzzle'));
   assert.ok(daily.includes('次の4問に挑戦'));

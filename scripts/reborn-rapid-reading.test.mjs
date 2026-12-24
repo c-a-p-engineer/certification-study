@@ -15,9 +15,9 @@ test('one tap on a single choice uses the selected index, not stale React state'
  assert.match(handler,/function commit\(answered:readonly number\[\]=chosen\)/);
  assert.match(handler,/isCorrect\(current,answered\)/);
  assert.match(handler,/locked\.current=true/);
- assert.match(handler,/applyStudyAttempt\(progress,event\)/);
- assert.match(handler,/setProgress\(p=>applyStudyAttempt\(p,event\)\.progress\)/);
- assert.ok(handler.includes("if(activeExam){sound('select');signal('select');advance();return}"));
+ assert.match(handler,/applyStudyAttempt\(progress,event,'study'\)/);
+ assert.match(handler,/setProgress\(p=>applyStudyAttempt\(p,event,'study'\)\.progress\)/);
+ assert.ok(handler.includes("if(activeExam){advance();return}"));
  assert.equal(ui.includes('どのくらい自信がある'),false);
  assert.equal(ui.includes('rb-confidence'),false);
  assert.equal(ui.includes('setConfidence'),false);

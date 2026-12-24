@@ -60,7 +60,7 @@ const emptyReward=(event:StudyAttempt,credited=false):AttemptReward=>({
  * Receipts guard against duplicate state application, even during save/resume/reload.
  * Never issue side effects or call the clock inside this function.
  */
-export function applyStudyAttempt<P extends AttemptProgress>(source:P,event:StudyAttempt):AttemptTransition<P>{
+export function applyStudyAttempt<P extends AttemptProgress>(source:P,event:StudyAttempt,policy:'legacy'|'study'='legacy'):AttemptTransition<P>{
  if(!event.attemptId||event.attemptId.length>MAX_ATTEMPT_ID_LENGTH||!Number.isFinite(event.at)||event.at<0||
   !event.questionId||event.questionId.length>160||!event.domain)return {progress:source,reward:emptyReward(event)};
  const receipts=normalizeAttemptReceipts(source.attemptReceipts);
@@ -69,7 +69,8 @@ export function applyStudyAttempt<P extends AttemptProgress>(source:P,event:Stud
  const prior=source.reviews?.[event.questionId];
  const sameDayRepeat=isSameLocalDayReview(prior?.lastReviewedAt,event.at);
  const isExam=event.mode==='exam';
- const eligibleForXp=!isExam&&!sameDayRepeat;
+ const game=policy==='legacy';
+ const eligibleForXp=game&&!isExam&&!sameDayRepeat;
  const nextCombo=event.correct?Math.max(0,Math.floor(event.combo)):0;
  const baseXp=eligibleForXp?(event.correct?100+Math.min(nextCombo,10)*20:15):0;
  const due=!!prior&&Number.isFinite(prior.dueAt)&&prior.dueAt<=event.at;
@@ -80,7 +81,7 @@ export function applyStudyAttempt<P extends AttemptProgress>(source:P,event:Stud
   reviewDue:due,previouslyIncorrect,at:event.at
  };
  const campaign=eligibleForXp?applyCampaignAnswer(source.enemyCampaign,campaignEvent):null;
- const recall=isExam?{state:source.retrievalRewards,award:0}:recordDelayedRecallReward(
+ const recall=isExam||!game?{state:source.retrievalRewards,award:0}:recordDelayedRecallReward(
   source.retrievalRewards,event.questionId,prior,event.correct,event.mode==='retention'&&!event.boss,event.at);
  const campaignXp=campaign?.bonusXp??0;
  const totalXp=baseXp+recall.award+campaignXp;
@@ -96,15 +97,17 @@ export function applyStudyAttempt<P extends AttemptProgress>(source:P,event:Stud
  const nextReview=!sameDayRepeat||!event.correct?scheduleReview(prior,event.correct,event.at):prior;
  const daily=source.daily?.date===date?source.daily:{date,answered:0,correct:0,claimed:false};
  const next:P={...source,attemptReceipts:accepted,answerHistory,
-  enemyCampaign:campaign?.state??source.enemyCampaign,
-  retrievalRewards:recall.state,
-  dailyContracts:recordContractAnswer(source.dailyContracts,{
-   date,questionId:event.questionId,correct:event.correct,exam:false,firstAttempt:!prior,
-   previouslyIncorrect:previouslyIncorrect&&!sameDayRepeat,reviewDue:due&&!sameDayRepeat
-  }),
+  ...(game?{
+   enemyCampaign:campaign?.state??source.enemyCampaign,
+   retrievalRewards:recall.state,
+   dailyContracts:recordContractAnswer(source.dailyContracts,{
+    date,questionId:event.questionId,correct:event.correct,exam:false,firstAttempt:!prior,
+    previouslyIncorrect:previouslyIncorrect&&!sameDayRepeat,reviewDue:due&&!sameDayRepeat
+   }),
+   xp:source.xp+totalXp,
+   best:Math.max(source.best,nextCombo),
+  }:{}),
   activity:recordDailyAnswer(source.activity??migrateActivity(source),date,event.correct),
-  xp:source.xp+totalXp,
-  best:Math.max(source.best,nextCombo),
   answered:source.answered+1,
   correct:source.correct+(event.correct?1:0),
   mistakes:event.correct?source.mistakes.filter(id=>id!==event.questionId):

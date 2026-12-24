@@ -67,9 +67,8 @@ test('solo arcade UI smoke-renders both entry states and preserves source answer
    assert.ok(markup.includes(kind==='quest'?'ルートを選ぼう':'BLITZ 90 SEC'));
   }
   const app=readFileSync('src/reborn/RebornApp.tsx','utf8');
-  assert.ok(app.includes('startArcade(\'quest\')'));
-  assert.ok(app.includes('startArcade(\'blitz\')'));
-  assert.ok(app.includes('applyStudyAttempt(progress,event)'));
+  assert.doesNotMatch(app,/startArcade|SoloArcade/);
+  assert.match(app,/applyStudyAttempt\(progress,event,'study'\)/);
  }finally{await vite.close()}
 });
 
