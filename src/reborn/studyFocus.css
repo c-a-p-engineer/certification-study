@@ -27,7 +27,8 @@
 .rb-study-shell .rb-bottom-nav,.rb-study-shell .rb-menu{background:var(--study-paper);border-color:var(--study-line);color:var(--study-ink);box-shadow:none}
 .rb-study-shell .rb-bottom-nav button,.rb-study-shell .rb-menu button{color:var(--study-muted);border-color:var(--study-line)}
 .rb-study-shell .rb-bottom-nav button.active{background:var(--study-selected);color:var(--study-ink)}
-.rb-study-home{max-width:765px;margin-inline:auto;gap:14px}
+/* The legacy desktop page has a split grid; keep the study hero above its shortcuts. */
+.rb-page.rb-study-home{max-width:765px;margin-inline:auto;grid-template-columns:minmax(0,1fr);gap:14px}
 .rb-study-hero{padding:clamp(15px,4vw,28px);border:1px solid var(--study-line);border-radius:14px;background:var(--study-paper)}
 .rb-study-overline{font-size:.82rem;font-weight:750;letter-spacing:.03em;color:var(--study-muted);margin:0 0 4px}
 .rb-study-hero h1{font-size:clamp(1.65rem,4.2vw,2.45rem);line-height:1.2;margin:0 0 9px;letter-spacing:0}
@@ -39,7 +40,10 @@
 .rb-study-shell .rb-study-main{max-width:400px;margin:0}
 .rb-study-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rb-study-shell .rb-mode,.rb-study-details{margin:0;background:var(--study-paper);border:1px solid var(--study-line);border-radius:12px;color:var(--study-ink);min-width:0;box-shadow:none}
-.rb-study-shell .rb-mode{min-height:68px}
+.rb-study-modes .rb-mode{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:10px 13px;min-height:68px}
+.rb-study-modes .rb-mode>span:nth-child(2){min-width:0;line-height:1.35}
+.rb-study-modes .rb-mode-icon{width:38px;height:38px}
+.rb-study-modes .rb-study-details>summary>svg:first-child{margin-inline:8.5px}
 .rb-study-shell .rb-mode-icon{background:var(--study-selected);color:var(--study-action);border-radius:8px}
 .rb-study-shell .rb-mode small,.rb-study-shell .rb-summary span,.rb-study-shell .rb-summary small{color:var(--study-muted)}
 .rb-study-shell .rb-mode:hover:not(:disabled){background:var(--study-hover);transform:none;box-shadow:none}

@@ -63,3 +63,10 @@ test('learning-only attempts preserve historical RPG fields without awarding any
  assert.equal(applyStudyAttempt(a.progress,event,'study').reward.credited,false);
  assert.equal(applyStudyAttempt(a.progress,{...event,attemptId:'focused-exam-1',mode:'exam'},'study').progress.answered,1);
 });
+
+test('study home overrides the legacy desktop split and reserves a flexible text column beside icons',()=>{
+ const css=readFileSync('src/reborn/studyFocus.css','utf8');
+ assert.match(css,/\.rb-page\.rb-study-home\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+ assert.match(css,/\.rb-study-modes\s+\.rb-mode\{[^}]*grid-template-columns:auto minmax\(0,1fr\) auto/);
+ assert.match(css,/@media\(max-width:540px\)\{\.rb-study-modes\{grid-template-columns:1fr\}/);
+});
