@@ -121,3 +121,35 @@
 .rb-study-shell .rb-switch{border-color:var(--study-line)}
 .rb-study-shell :is(.rb-switch input,.rb-volume input){accent-color:var(--study-action)}
 .rb-study-shell .rb-alert a{color:#c8efff}
+
+/* Original concept figures appear only after an answer has been graded. */
+.rb-answer-diagram{box-sizing:border-box;margin:1rem 0;padding:clamp(4px,2vw,12px);min-width:0;border:1px solid var(--study-line);border-radius:12px;background:var(--study-soft)}
+.rb-answer-diagram figcaption{display:grid;gap:4px;padding:4px 5px 8px;color:var(--study-ink);line-height:1.45}
+.rb-answer-diagram figcaption span{font-size:.8rem;color:var(--study-muted);font-weight:700}
+.rb-answer-diagram figcaption strong{font-size:1rem}
+.rb-diagram-svg{display:block;width:100%;height:auto;max-width:380px;margin-inline:auto;overflow:visible;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.rb-diagram-node rect{fill:var(--study-paper);stroke:var(--study-line);stroke-width:1.5}
+.rb-diagram-node.rb-diagram-good rect{fill:var(--study-correct);stroke:var(--study-correct-border)}
+.rb-diagram-node.rb-diagram-warn rect{fill:var(--study-wrong);stroke:var(--study-wrong-border)}
+.rb-diagram-node text{fill:var(--study-ink);font-weight:650}
+.rb-diagram-node.rb-diagram-good text{fill:var(--study-correct-ink)}
+.rb-diagram-node.rb-diagram-warn text{fill:var(--study-wrong-ink)}
+.rb-diagram-small{font-size:13.5px}.rb-diagram-large{font-size:15px}
+.rb-diagram-link{stroke:var(--study-muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rb-diagram-link.rb-diagram-good{stroke:var(--study-correct-border)}
+.rb-diagram-link.rb-diagram-warn{stroke:var(--study-wrong-border)}
+.rb-diagram-arrow{fill:var(--study-muted)}
+.rb-diagram-arrow.rb-diagram-good{fill:var(--study-correct-border)}
+.rb-diagram-arrow.rb-diagram-warn{fill:var(--study-wrong-border)}
+.rb-diagram-label{fill:var(--study-muted);font-size:12.5px;font-weight:700}
+.rb-diagram-label.rb-diagram-good{fill:var(--study-correct-ink)}
+.rb-diagram-label.rb-diagram-warn{fill:var(--study-wrong-ink)}
+.rb-answer-diagram .rb-diagram-note{margin:8px 4px 2px;font-size:inherit;line-height:1.65;color:var(--study-ink);overflow-wrap:anywhere;white-space:normal}
+.rb-answer-diagram>a{display:flex;align-items:center;min-height:44px;margin-inline:4px;width:fit-content;font-size:.85rem}
+/* Keep the plain-language alternative in the learner's selected reading size. */
+.rb-reading-compact .rb-answer-diagram :is(figcaption strong,.rb-diagram-note){font-size:14px}
+.rb-reading-small .rb-answer-diagram :is(figcaption strong,.rb-diagram-note){font-size:15px}
+.rb-reading-standard .rb-answer-diagram :is(figcaption strong,.rb-diagram-note){font-size:16px}
+.rb-reading-large .rb-answer-diagram :is(figcaption strong,.rb-diagram-note){font-size:18px}
+.rb-reading-extra .rb-answer-diagram :is(figcaption strong,.rb-diagram-note){font-size:20px}
+.rb-diagram-label{font-size:13.5px}
