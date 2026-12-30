@@ -153,3 +153,5 @@
 .rb-reading-large .rb-answer-diagram :is(figcaption strong,.rb-diagram-note){font-size:18px}
 .rb-reading-extra .rb-answer-diagram :is(figcaption strong,.rb-diagram-note){font-size:20px}
 .rb-diagram-label{font-size:13.5px}
+/* Break the connector visually behind its own label so lines never cross letters. */
+.rb-diagram-label{paint-order:stroke fill;stroke:var(--study-soft);stroke-width:4px;stroke-linejoin:round}
